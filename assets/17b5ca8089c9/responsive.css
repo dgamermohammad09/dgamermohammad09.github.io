@@ -1,0 +1,375 @@
+/* Catalog and checkout copy can include long model names and translated labels. */
+.card h3,
+.detail h1,
+.checkout-summary li span,
+.about-contact,
+.company-contact,
+.order-items li {
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.cardfoot {
+  flex-wrap: wrap;
+}
+
+.cart-panel {
+  --cart-columns: minmax(0, 1fr) 110px 128px 100px;
+  --cart-gap: 14px;
+}
+
+.cart-column-headings,
+.cart-line {
+  display: grid;
+  grid-template-columns: var(--cart-columns);
+  align-items: center;
+  gap: var(--cart-gap);
+}
+
+.cart-column-headings {
+  padding-block: 7px;
+  color: var(--muted);
+  font-weight: 750;
+  font-size: 13px;
+}
+
+.cart-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-line {
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+
+.cart-line-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cart-line-item > div > a {
+  font-weight: 750;
+}
+
+.cart-line-item > div > a:hover {
+  text-decoration: underline;
+}
+
+.cart-thumbnail {
+  flex: 0 0 70px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+}
+
+.cart-thumbnail img {
+  display: block;
+  width: 70px;
+  height: 52px;
+  object-fit: cover;
+}
+
+.cart-quantity input {
+  width: min(100%, 82px);
+  min-height: 44px;
+  margin: 0;
+}
+
+.cart-line-label {
+  display: none;
+}
+
+.cart-remove {
+  justify-self: end;
+  padding-inline: 11px;
+}
+
+.checkout-summary strong,
+.cart-subtotal strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1050px) {
+  .wrap {
+    --gutter: clamp(14px, 3.2vw, 32px);
+    width: auto;
+    margin-left: max(var(--gutter), env(safe-area-inset-left));
+    margin-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 760px) and (max-width: 990px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding-top: 4px;
+  }
+
+  .nav > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0 clamp(8px, 3.1vw, 26px);
+    flex-wrap: wrap;
+  }
+
+  .nav > nav a {
+    min-height: 44px;
+    padding-block: 6px;
+    white-space: normal;
+  }
+
+  .nav > .tools {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .nav > .tools a {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .filters select,
+  .inventory-toolbar select,
+  .order-status-form input,
+  .order-status-form select,
+  .form input:not([type="checkbox"]),
+  .checkout-form input:not([type="radio"]),
+  .checkout-form textarea,
+  .filters input,
+  .inventory-toolbar input,
+  .inventory-editor input:not([type="checkbox"]),
+  .inventory-editor textarea,
+  .inventory-editor select,
+  .cart-quantity input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .card-actions .favorite-button,
+  .card-actions .add,
+  .inventory-edit {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .demo-visa,
+  .payment-options {
+    min-inline-size: 0;
+  }
+
+  #notice {
+    max-inline-size: calc(100% - 28px);
+    inset-block-end: max(14px, env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 759px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 740px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-layout,
+  .security-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-summary li {
+    align-items: start;
+  }
+
+  .order-status-form label {
+    min-inline-size: 0;
+    flex: 1 1 186px;
+  }
+}
+
+@media (max-width: 670px) {
+  .nav > nav {
+    justify-content: space-between;
+  }
+
+  .nav > .brand {
+    width: fit-content;
+  }
+
+  .nav > .tools a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1px;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .nav > .tools .cart-count {
+    position: absolute;
+    inset-inline-end: 1px;
+    inset-block-start: 0;
+    height: 17px;
+    min-width: 17px;
+    line-height: 17px;
+    font-size: 10px;
+  }
+
+  .top .wrap {
+    min-height: 38px;
+  }
+
+  .hero .wrap {
+    height: auto;
+    min-height: clamp(355px, 70vw, 470px);
+    padding-block: 34px 54px;
+  }
+
+  .hero-content {
+    min-width: 0;
+  }
+
+  .strip .wrap {
+    width: auto;
+    margin-left: env(safe-area-inset-left);
+    margin-right: env(safe-area-inset-right);
+  }
+
+  .strip a {
+    min-height: 44px;
+    padding: 6px;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .cart-panel,
+  .checkout-layout .panel,
+  .security-layout .panel,
+  .tracked-order {
+    padding: 14px;
+  }
+
+  .cart-column-headings {
+    display: none;
+  }
+
+  .cart-line {
+    grid-template-columns: minmax(68px, 1fr) minmax(70px, 1fr) auto;
+    gap: 10px;
+  }
+
+  .cart-line:first-child {
+    border-top: 0;
+    padding-block-start: 0;
+  }
+
+  .cart-line:last-child {
+    padding-block-end: 0;
+  }
+
+  .cart-line-item {
+    grid-column: 1 / -1;
+  }
+
+  .cart-line-label {
+    display: block;
+    color: var(--muted);
+    margin-block-end: 3px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .cart-remove {
+    align-self: end;
+  }
+
+  .tracked-order-header,
+  .shipment-tracking {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .order-status-form label:nth-of-type(3) {
+    flex-basis: 100%;
+  }
+
+  .provider-button {
+    white-space: normal;
+    text-align: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav > .tools {
+    gap: 3px;
+  }
+
+  .nav > nav {
+    gap: 0 9px;
+    justify-content: flex-start;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 16vw, 62px);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .payment-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cart-thumbnail,
+  .cart-thumbnail img {
+    width: 56px;
+    height: 44px;
+    flex-basis: 56px;
+  }
+
+  .cart-line {
+    gap: 8px;
+  }
+
+  .cart-quantity input {
+    width: 64px;
+  }
+
+  .cart-remove {
+    padding-inline: 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 950px) {
+  .hero .wrap {
+    min-height: 340px;
+    height: auto;
+  }
+}
